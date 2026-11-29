@@ -10,15 +10,17 @@ Run `cargo clippy --all-targets --all-features -- -D warnings` separately.
 
 ## Releasing
 
-Configure the `RELEASE_APP_CLIENT_ID` repository variable and the
-`RELEASE_APP_PRIVATE_KEY` secret for a GitHub App installed on this repository.
-The App needs Contents write permission and must be allowed to push to `main`
-under the repository's branch rules. The workflow uses its token to push the
-version commit and tag.
+Configure the `RELEASE_APP_CLIENT_ID` variable and the `RELEASE_APP_PRIVATE_KEY`
+secret in the `release` environment for a GitHub App installed on this
+repository. The App needs Contents write permission and must be allowed to push
+to `main` under the repository's branch rules. Only the `push` job of the
+Release workflow uses this environment, and it runs no third-party tool after
+creating the App token.
 
 Wait for the latest push CI run on `main` to succeed, then run the Release
-workflow manually on `main`. It uses `cargo-release` to update `Cargo.toml` and
-`Cargo.lock`, commit the version change, and create a `v0.YYYYMMDD.N` tag.
+workflow manually on `main`. Its `push` job updates `Cargo.toml` and
+`Cargo.lock` with `sed` and `awk`, commits the version change, and pushes it
+to `main` atomically with a `v0.YYYYMMDD.N` tag.
 The date is the workflow run's creation date in Asia/Tokyo, and `N` is the
 workflow run number.
 
