@@ -315,7 +315,7 @@ dependencies = [
 
 [[package]]
 name = "git-default-branch"
-version = "0.20261102.16"
+version = "0.20261130.17"
 dependencies = [
  "clap",
  "gix",
