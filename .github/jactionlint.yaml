@@ -1,4 +1,4 @@
-profile: default
+profile: pedantic
 rules:
   unpinned-uses: error
   missing-permissions: error
