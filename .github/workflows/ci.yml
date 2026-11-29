@@ -9,9 +9,14 @@ concurrency:
   group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 permissions: {}
+defaults:
+  run:
+    shell: bash
+
 jobs:
   lint:
-    runs-on: ubuntu-latest
+    name: lint
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     permissions:
       contents: read
@@ -30,12 +35,13 @@ jobs:
           cargo clippy --all-targets --all-features -- -D warnings
 
   test:
+    name: test
     timeout-minutes: 30
     strategy:
       matrix:
         include:
           - target: x86_64-unknown-linux-gnu
-            os: ubuntu-latest
+            os: ubuntu-26.04
           - target: x86_64-apple-darwin
             os: macos-15-intel
           - target: aarch64-apple-darwin
@@ -43,6 +49,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     permissions:
       contents: read
+    env:
+      TARGET: ${{ matrix.target }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -53,6 +61,6 @@ jobs:
           # The Intel macOS runner cannot install hk, so test jobs install only Rust.
           install_args: rust
       - name: Add Rust target
-        run: rustup target add ${{ matrix.target }}
+        run: rustup target add "$TARGET"
       - run: |
-          cargo test --target ${{ matrix.target }}
+          cargo test --target "$TARGET"
