@@ -69,26 +69,26 @@ url = "https://github.com/rust-cross/cargo-zigbuild/releases/download/v0.23.4/ca
 url_api = "https://api.github.com/repos/rust-cross/cargo-zigbuild/releases/assets/541272875"
 
 [[tools."github:secretlint/secretlint"]]
-version = "14.0.0"
+version = "14.0.1"
 backend = "github:secretlint/secretlint"
-specifiers = ["14.0.0"]
+specifiers = ["v14.0.1"]
 
 [tools."github:secretlint/secretlint"."platforms.linux-x64"]
-checksum = "sha256:93402a624c0af025552a9df12f00fd746adc11eb6c9a70679c58c72082889856"
-url = "https://github.com/secretlint/secretlint/releases/download/v14.0.0/secretlint-14.0.0-linux-x64"
-url_api = "https://api.github.com/repos/secretlint/secretlint/releases/assets/750155478"
+checksum = "sha256:4fe869e7fe3d1bb3bf24003bea6b556d3a6d5343c393ca85301cae70c935fa98"
+url = "https://github.com/secretlint/secretlint/releases/download/v14.0.1/secretlint-14.0.1-linux-x64"
+url_api = "https://api.github.com/repos/secretlint/secretlint/releases/assets/754111102"
 provenance = "github-attestations"
 
 [tools."github:secretlint/secretlint"."platforms.macos-arm64"]
-checksum = "sha256:916af26411e4dd1c08baf7f85dd7cec8b98c6a4881653c986f5d4f03987bccfe"
-url = "https://github.com/secretlint/secretlint/releases/download/v14.0.0/secretlint-14.0.0-darwin-arm64"
-url_api = "https://api.github.com/repos/secretlint/secretlint/releases/assets/750155482"
+checksum = "sha256:533830b60fb38b7746b5a0d0949d74667479c58fc3fcc60951014de76fab7c42"
+url = "https://github.com/secretlint/secretlint/releases/download/v14.0.1/secretlint-14.0.1-darwin-arm64"
+url_api = "https://api.github.com/repos/secretlint/secretlint/releases/assets/754111101"
 provenance = "github-attestations"
 
 [tools."github:secretlint/secretlint"."platforms.macos-x64"]
-checksum = "sha256:2114a75847fc8235987ef4c135759a290b4b637185be146eba760cc62e4d8614"
-url = "https://github.com/secretlint/secretlint/releases/download/v14.0.0/secretlint-14.0.0-darwin-x64"
-url_api = "https://api.github.com/repos/secretlint/secretlint/releases/assets/750155493"
+checksum = "sha256:2bab03da1a1da8589e7a5fdfa3c36983139c17e0fa5512a269eb197c26555c94"
+url = "https://github.com/secretlint/secretlint/releases/download/v14.0.1/secretlint-14.0.1-darwin-x64"
+url_api = "https://api.github.com/repos/secretlint/secretlint/releases/assets/754111103"
 provenance = "github-attestations"
 
 [[tools.goreleaser]]
