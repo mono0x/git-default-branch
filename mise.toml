@@ -3,7 +3,7 @@ dprint = "0.64.3"
 goreleaser = "2.18.3"
 "github:jdx/jactionlint" = "2.2.0"
 "github:rust-cross/cargo-zigbuild" = "0.23.4"
-"github:secretlint/secretlint" = { version = "14.0.0", bin = "secretlint" }
+"github:secretlint/secretlint" = { version = "v14.0.1", bin = "secretlint" }
 hk = "2.7.0"
 pkl = "0.32.1"
 rust = "1.99.1"
