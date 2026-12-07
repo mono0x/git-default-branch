@@ -9,7 +9,10 @@ steps {
     glob = "**/*.{json,jsonc,md,yaml,yml,toml}"
   }
   ["pkl"] = (Builtins.pkl) {
-    check = "pkl eval --external-module-reader 'hk=mise exec -- hk read' {{ files }} >/dev/null"
+    check = new CommandSpec {
+      command = "pkl eval --external-module-reader 'hk=mise exec -- hk read' {{ files }} >/dev/null"
+      effect = "read"
+    }
   }
   ["pkl-format"] = Builtins.pkl_format
   ["jactionlint"] = new Step {
@@ -56,6 +59,9 @@ steps {
   }
   ["secretlint"] {
     glob = "**/*"
-    check = "mise exec -- secretlint --no-glob {{ files }}"
+    check = new CommandSpec {
+      command = "mise exec -- secretlint --no-glob {{ files }}"
+      effect = "read"
+    }
   }
 }
