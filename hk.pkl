@@ -15,7 +15,7 @@ steps {
     }
   }
   ["pkl-format"] = Builtins.pkl_format
-  ["jactionlint"] = new Step {
+  ["arbitre"] = new Step {
     glob =
       List(
         ".github/workflows/*.yml",
@@ -27,7 +27,7 @@ steps {
     diagnostic_format = "sarif"
     check = new Config.CommandSpec {
       command = new Config.Command {
-        argv = List("mise", "exec", "--", "jactionlint", "--format", "sarif", "{{files}}")
+        argv = List("mise", "exec", "--", "arbitre", "--format", "sarif", "{{files}}")
       }
       effect = "read"
     }
@@ -42,7 +42,7 @@ steps {
             "util",
             "sarif-diff",
             "--",
-            "jactionlint",
+            "arbitre",
             "--format",
             "sarif",
             "{{files}}",
@@ -52,7 +52,7 @@ steps {
     }
     fix = new Config.CommandSpec {
       command = new Config.Command {
-        argv = List("mise", "exec", "--", "jactionlint", "--fix", "{{files}}")
+        argv = List("mise", "exec", "--", "arbitre", "--fix", "{{files}}")
       }
       effect = "write"
     }
